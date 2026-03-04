@@ -1,0 +1,18 @@
+Adaptive Architecture Selection Result
+==================================================
+
+Candidate architectures:
+  small    [32, 16, 32]         early_loss=7.978637e-03
+  medium   [64, 64, 64]         early_loss=1.698018e-02
+  large    [128, 128, 128]      early_loss=1.359455e-02
+
+Selected architecture: small [32, 16, 32]
+
+Final training:
+  final_loss=1.115619e-04
+  iterations=4642
+  parameter_count=1201
+  EARLY_MAXITER=300
+  FULL_MAXITER=5000
+  num_train_samples=10000
+  nu=0.003183098861837907

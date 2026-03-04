@@ -1,0 +1,14 @@
+Experiment: Adaptive selection (fixed seed)
+Seed: 42
+Early probe budget: 600
+
+EARLY PROBE LOSS COMPONENTS
+small  : eqn=4.146414e-03 ini=3.926367e-03 bnd=7.922961e-05 total=8.152010e-03
+medium : eqn=5.535408e-03 ini=5.337051e-03 bnd=7.814457e-05 total=1.095060e-02
+large  : eqn=4.971593e-03 ini=5.046445e-03 bnd=4.772966e-05 total=1.006577e-02
+
+Selected architecture: small [32, 16, 32]
+Final loss after full training: 1.064939e-04
+Final loss components: eqn=2.077313e-04 ini=1.107037e-04 bnd=1.047227e-06 total=3.194821e-04
+Iterations used: 5000
+Parameter count: 1201

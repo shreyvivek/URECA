@@ -1,0 +1,15 @@
+Experiment: PDE-upweighted adaptive selection (fixed seed)
+Seed: 42
+Alpha (PDE weight): 5
+Early probe budget: 100
+
+EARLY PROBE LOSS COMPONENTS AND SCORES
+small  : eqn=4.776642e-02 ini=5.666211e-02 bnd=8.860131e-04 total=1.053145e-01 probe_score=2.963802e-01
+medium : eqn=4.539223e-02 ini=5.510500e-02 bnd=6.509359e-04 total=1.011482e-01 probe_score=2.827171e-01
+large  : eqn=4.596566e-02 ini=5.035923e-02 bnd=5.781921e-04 total=9.690309e-02 probe_score=2.807657e-01
+
+Selected architecture: large [128, 128, 128]
+Final loss after full training: 2.480972e-04
+Final loss components: eqn=4.417967e-04 ini=3.012000e-04 bnd=1.294773e-06 total=7.442915e-04
+Iterations used: 3310
+Parameter count: 33537

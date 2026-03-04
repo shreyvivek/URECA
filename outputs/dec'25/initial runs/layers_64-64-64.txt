@@ -1,0 +1,7 @@
+Architecture: [64, 64, 64]
+Parameter count: 8577
+Final loss: 8.001297e-05
+Number of iterations: 4401
+num_train_samples: 10000
+maxiter: 5000
+nu: 0.003183098861837907

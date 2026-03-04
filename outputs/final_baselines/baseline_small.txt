@@ -1,0 +1,11 @@
+Experiment: Baseline full training (fixed seed)
+Seed: 42
+Architecture name: small
+Layer configuration: [32, 16, 32]
+Total parameters: 1201
+Optimizer: L-BFGS-B
+Max iterations: 5000
+Final loss: 2.900924e-04
+Iterations used: 5000
+nu value: 0.003183098861837907
+Number of training samples: 10000

@@ -1,0 +1,20 @@
+Adaptive Architecture Selection Result
+==================================================
+
+Probe budget (early_maxiter): 600
+Full training budget (FULL_MAXITER): 5000
+
+EARLY PROBE (maxiter=600)
+  small    total=1.578520e-02 eqn=9.200049e-03 ini=6.401231e-03 bnd=1.839174e-04
+  medium   total=1.270998e-02 eqn=7.112812e-03 ini=5.474829e-03 bnd=1.223359e-04
+  large    total=1.016060e-02 eqn=5.842554e-03 ini=4.285682e-03 bnd=3.236308e-05
+
+SELECTED: large [128, 128, 128]
+
+FINAL TRAINING (maxiter=5000)
+  total=5.665426e-04 eqn=3.234335e-04 ini=2.420768e-04 bnd=1.032174e-06
+  iterations=4460
+  parameter_count=33537
+  num_train_samples=10000
+  num_test_samples=1000
+  nu=0.003183098861837907

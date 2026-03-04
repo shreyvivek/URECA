@@ -14,8 +14,6 @@ class L_BFGS_B:
         m: maximum number of variable metric corrections used to define the limited memory matrix.
         maxls: maximum number of line search steps (per iteration).
         maxiter: maximum number of iterations.
-        metris: log metrics
-        progbar: progress bar
     """
 
     def __init__(self, model, x_train, y_train, factr=1e7, m=50, maxls=50, maxiter=5000):
@@ -38,12 +36,6 @@ class L_BFGS_B:
         self.m = m
         self.maxls = maxls
         self.maxiter = maxiter
-        self.metrics = ['loss']
-        # initialize the progress bar
-        self.progbar = tf.keras.callbacks.ProgbarLogger(
-            count_mode='steps', stateful_metrics=self.metrics)
-        self.progbar.set_params( {
-            'verbose':1, 'epochs':1, 'steps':self.maxiter, 'metrics':self.metrics})
 
     def set_weights(self, flat_weights):
         """
@@ -101,20 +93,12 @@ class L_BFGS_B:
 
         return loss, grads
 
-    def callback(self, weights):
-        """
-        Callback that prints the progress to stdout.
-
-        Args:
-            weights: flatten weights.
-        """
-        self.progbar.on_batch_begin(0)
-        loss, _ = self.evaluate(weights)
-        self.progbar.on_batch_end(0, logs=dict(zip(self.metrics, [loss])))
-
     def fit(self):
         """
         Train the model using L-BFGS-B algorithm.
+
+        Returns:
+            dict with 'final_loss' and 'nit' (number of iterations)
         """
 
         # get initial weights as a flat vector
@@ -122,10 +106,11 @@ class L_BFGS_B:
             [ w.flatten() for w in self.model.get_weights() ])
         # optimize the weight vector
         print('Optimizer: L-BFGS-B (maxiter={})'.format(self.maxiter))
-        self.progbar.on_train_begin()
-        self.progbar.on_epoch_begin(1)
-        scipy.optimize.fmin_l_bfgs_b(func=self.evaluate, x0=initial_weights,
-            factr=self.factr, m=self.m, maxls=self.maxls, maxiter=self.maxiter,
-            callback=self.callback)
-        self.progbar.on_epoch_end(1)
-        self.progbar.on_train_end()
+        result = scipy.optimize.fmin_l_bfgs_b(func=self.evaluate, x0=initial_weights,
+            factr=self.factr, m=self.m, maxls=self.maxls, maxiter=self.maxiter)
+        
+        # Extract final loss and number of iterations
+        final_loss = result[1]  # result[1] is the final function value
+        nit = result[2]['nit']  # result[2] is the info dict with 'nit' key
+        
+        return {"final_loss": final_loss, "nit": nit}

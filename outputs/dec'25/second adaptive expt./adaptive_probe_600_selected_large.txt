@@ -1,0 +1,20 @@
+Adaptive Architecture Selection Result
+==================================================
+
+Probe budget (early_maxiter): 600
+Full training budget (FULL_MAXITER): 5000
+
+Candidate architectures:
+  small    [32, 16, 32]         early_loss=8.407873e-03
+  medium   [64, 64, 64]         early_loss=5.201535e-03
+  large    [128, 128, 128]      early_loss=4.830233e-03
+
+Selected architecture: large [128, 128, 128]
+
+Final training:
+  final_loss=2.290754e-04
+  iterations=2629
+  parameter_count=33537
+  num_train_samples=10000
+  num_test_samples=1000
+  nu=0.003183098861837907
